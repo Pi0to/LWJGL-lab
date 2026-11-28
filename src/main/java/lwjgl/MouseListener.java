@@ -36,9 +36,11 @@ public class MouseListener {
 
         get().xPos = xpos;
         get().yPos = ypos;
+
+        get().isDragging = get().mouseButtonPressed[0] || get().mouseButtonPressed[1] || get().mouseButtonPressed[2];
     }
 
-    public static void mouseButtonCallbac(long window, int button, int action, int mods) {
+    public static void mouseButtonCallback(long window, int button, int action, int mods) {
 
         if (action == GLFW_PRESS) {
             if(button < get().mouseButtonPressed.length)
@@ -92,7 +94,7 @@ public class MouseListener {
         return get().isDragging;
     }
 
-    public static boolean moouuseButtonDown(int button){
+    public static boolean moouseButtonDown(int button){
         if(button < get().mouseButtonPressed.length)
             return get().mouseButtonPressed[button];
         else
